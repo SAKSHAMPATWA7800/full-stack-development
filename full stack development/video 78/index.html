@@ -1,0 +1,91 @@
+  <!-- Create a hacking simulator which has green background and it shows these messages with random delay of 1 to 7 seconds 
+ 
+    Initializing Hacking...
+    Reading your Files...
+    Password files Detected...
+    Sending all passwords and personal files to server...
+    Cleaning up...
+
+    The three dots must blink so that it looks like a real terminal
+    -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hacking Simulator</title>
+
+    <style>
+        body {
+            background: black;
+            color: #00ff00;
+            font-family: monospace;
+            font-size: 20px;
+            padding: 30px;
+        }
+
+        #terminal {
+            white-space: pre-wrap;
+            line-height: 2;
+        }
+
+        .dots {
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 20px;
+            background: #00ff00;
+            animation: blink 0.7s infinite;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="terminal"></div>
+    <span class="cursor"></span>
+
+    <script>
+        const messages = [
+            "Initializing Hacking",
+            "Reading your Files",
+            "Password files Detected",
+            "Sending all passwords and personal files to server",
+            "Cleaning up"
+        ];
+
+        const terminal = document.getElementById("terminal");
+
+        function randomDelay() {
+            return Math.floor(Math.random() * 6000) + 1000;
+        }
+
+        function showMessage(index) {
+            if (index >= messages.length) return;
+
+            let line = document.createElement("div");
+            line.innerHTML = messages[index] +
+                '<span class="dots">...</span>';
+
+            terminal.appendChild(line);
+
+            setTimeout(() => {
+                showMessage(index + 1);
+            }, randomDelay());
+        }
+
+        showMessage(0);
+    </script>
+
+</body>
+</html>
